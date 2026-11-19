@@ -211,6 +211,7 @@ void handle_client(struct epoll_event* ev)
 	free(buffer);
 	free((void*)response);
 	close_client(epfd, client);
+	fflush(stdout);
 }
 
 void run_server()
