@@ -1,4 +1,4 @@
-Web Server
+## Web Server
 
 A lightweight web server written in C, using OpenSSL for HTTPS and epoll for handling client connections.
 
@@ -43,8 +43,17 @@ Clean build files:
 make clean
 ```
 Project Structure
+
 src/ – Core web server source code
+
 html/ – Website files and API modules
+
 plugins/ – Server plugins
+
 out_files/ – Additional output files
+
 out/ – Build output
+
+### caveats
+.c file cant have a space in the name
+
