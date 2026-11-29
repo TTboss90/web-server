@@ -57,3 +57,9 @@ out/ – Build output
 ### caveats
 .c file cant have a space in the name
 
+### todo
+index.so(/foo/../.. = /foo/index.so)
+
+multithreading
+
+area allocators
