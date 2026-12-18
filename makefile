@@ -17,21 +17,23 @@ PLUGIN_LIB = $(patsubst plugins/%.c,out/plugins/%.so,$(PLUGIN_SRC))
 NONE_EXISTING_PLUGIN_LIB = $(filter-out $(wildcard out/plugins/**/*.so),$(PLUGIN_LIB))
 NONE_EXISTING_API_LIB = $(filter-out $(wildcard out/html/**/*.so),$(API_LIB))
 
-build: $(T) build_site
+build: make_out_dirs build_site $(T)
+
+make_out_dirs:
+	mkdir -p out
+	mkdir -p out/html
+	mkdir -p out/plugins
 
 $(T): $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
 out/%.o: src/%.c
-	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 out/html/%.so: html/%.c
-	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(PICFLAGS) -I./src -I./plugins $< -o $@ $(LDLIBS)
 
 out/plugins/%.so: plugins/%.c
-	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(PICFLAGS) -I./plugins $< -o $@ $(LDLIBS)
 
 build_site:  html_folder build_plugin out_files $(NONE_EXISTING_API_LIB)
@@ -74,4 +76,4 @@ run: build
 run_site: build_site
 	cd out && ./webserver $(args)
 
-.PHONY: run clean plugin_folder html html_folder build build_plugin build_site run_site out_files
+.PHONY: run clean plugin_folder html html_folder build build_plugin build_site run_site out_files make_out_dirs
